@@ -34,8 +34,11 @@ const formatVenue = venue => {
   const rest = venue.slice(prefix.length);
   // Split off a trailing date such as ", August 9, 2026" (journal names can contain commas).
   const dateMatch = rest.match(/^(.*?)(,\s+(?:[A-Z][a-z]+\s+\d{1,2},\s+)?\d{4}.*)$/);
-  const journal = dateMatch ? dateMatch[1] : rest;
-  const suffix = dateMatch ? dateMatch[2] : '';
+  // An optional middle-dot note is not part of the journal name.
+  const noteMatch = rest.match(/^(.*?)(\s+·\s+.+)$/);
+  const suffixMatch = noteMatch || dateMatch;
+  const journal = suffixMatch ? suffixMatch[1] : rest;
+  const suffix = suffixMatch ? suffixMatch[2] : '';
   return (
     <>
       {prefix}
