@@ -135,12 +135,16 @@
     "researchInterestsTitle": "Research Interests",
     "interests": [
       {
-        "title": "Statistical Machine Learning.",
-        "description": "I am interested in high-dimensional statistics and the foundations of machine learning, especially how data scale and quality affect learning and inference."
+        "title": "AI for Biology and Medicine.",
+        "description": "I am interested in AI methods for biological and clinical data, from single-cell foundation models and multimodal learning to AI agents for clinical trials. A central question in my work is how much biological information the data can reveal, and when AI predictions can be trusted in scientific and clinical decisions."
       },
       {
-        "title": "AI for Science.",
-        "description": "I am interested in developing AI methods for scientific discovery, with a focus on foundation models and multimodal learning for biology."
+        "title": "Statistical Machine Learning.",
+        "description": "I am interested in statistical learning methods that turn complex data into reliable conclusions, including Bayesian models, survival analysis, and statistical genetics. My work applies these methods to clinical trials, cancer genomics, and complex disease genetics."
+      },
+      {
+        "title": "High-Dimensional Statistics.",
+        "description": "I am interested in statistical inference for high-dimensional data and the theory of large random matrices, including spectral methods, signal detection, and phase transitions."
       }
     ],
     "paragraphs": [
