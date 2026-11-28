@@ -3,11 +3,9 @@
   "name": "Sijia Zhu.",
   "prefix": "My research explores",
   "topics": [
-    "statistical machine learning for biology",
-    "high-dimensional statistics",
-    "foundation models for single-cell biology",
-    "multimodal learning for biology",
-    "trustworthy AI for clinical research"
+    "AI for biology and medicine",
+    "statistical machine learning",
+    "high-dimensional statistics"
   ],
   "background": "#0b1220",
   "text": "#e6edf4",

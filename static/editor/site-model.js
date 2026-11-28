@@ -16,10 +16,9 @@ const defaults = {
     "name": "Sijia Zhu.",
     "prefix": "My research explores",
     "topics": [
-      "AI for biology",
-      "biological foundation models",
-      "multimodal learning for biology",
-      "cell-to-text generation"
+      "AI for biology and medicine",
+      "statistical machine learning",
+      "high-dimensional statistics"
     ],
     "photoSide": "right",
     "photoWidth": 340,

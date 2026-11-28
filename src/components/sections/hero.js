@@ -12,7 +12,7 @@ const StyledHeroSection = styled.section`
   --hero-name-size: 64px;
   --hero-topic-size: 43px;
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: minmax(0, 1fr);
   align-items: center;
   justify-content: center;
   gap: 26px;
@@ -26,10 +26,10 @@ const StyledHeroSection = styled.section`
 
   /* Keep the text and photo together near the centre of wide screens. */
   @media (min-width: 1100px) {
-    width: min(1000px, 100%);
+    width: min(1080px, 100%);
     margin-inline: auto;
-    grid-template-columns: minmax(0, 560px) minmax(240px, var(--hero-photo-width, 340px));
-    gap: clamp(48px, 6vw, 96px);
+    grid-template-columns: minmax(0, 660px) minmax(240px, var(--hero-photo-width, 340px));
+    gap: clamp(32px, 4vw, 64px);
     padding: calc(var(--nav-height) + 24px) 0 80px;
   }
 
@@ -38,14 +38,15 @@ const StyledHeroSection = styled.section`
 
   .hero-content {
     justify-self: center;
-    width: min(760px, 82vw);
+    width: min(760px, 100%);
     max-width: 760px;
     min-width: 0;
+    container-type: inline-size;
 
     @media (min-width: 1100px) {
       justify-self: start;
       width: 100%;
-      max-width: 560px;
+      max-width: 660px;
     }
   }
 
@@ -84,7 +85,7 @@ const StyledHeroSection = styled.section`
 
   @media (min-width: 1100px) {
     &.photo-left {
-      grid-template-columns: minmax(240px, var(--hero-photo-width, 340px)) minmax(0, 560px);
+      grid-template-columns: minmax(240px, var(--hero-photo-width, 340px)) minmax(0, 660px);
     }
     &.photo-left .hero-photo-slot { order: -1; }
   }
@@ -134,11 +135,11 @@ const StyledHeroSection = styled.section`
     margin-top: 12px;
     color: var(--slate);
     line-height: 1.12;
-    max-width: min(760px, 82vw);
+    max-width: 100%;
     font-size: clamp(34px, 4.6vw, 48px);
 
     @media (min-width: 1100px) {
-      max-width: 700px;
+      max-width: 100%;
       font-size: var(--hero-topic-size);
     }
 
@@ -154,17 +155,21 @@ const StyledHeroSection = styled.section`
 
   .rotating-topic {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     min-width: 0;
     max-width: 100%;
+    padding-right: 0.35em; /* Reserve room for the typing cursor. */
     color: var(--green);
+    /* Fit the complete phrase on one line as the text column narrows. */
+    font-size: min(1em, 6.8cqi);
   }
 
   .topic-sizer,
   .topic-text {
     grid-area: 1 / 1;
     min-width: 0;
-    white-space: normal;
-    overflow-wrap: anywhere;
+    white-space: nowrap;
+    overflow-wrap: normal;
   }
 
   /* Reserve the largest phrase at the current width to avoid layout shifts. */
@@ -177,7 +182,7 @@ const StyledHeroSection = styled.section`
   .cursor-space {
     display: inline-block;
     margin-left: 0;
-    width: 0;
+    width: auto;
     font-weight: 400;
   }
 
